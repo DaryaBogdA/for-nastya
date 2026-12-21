@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Анастасия Викториевна — самая ахуенная</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d0a0b; --ink2:#161113; --bordo:#4a0d1a; --wine:#8c1d36; --rose:#e7a2b3;
+    --grey:#a19c9e; --cream:#f4ede7; --gold:#d8b27a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink); color:var(--cream);
+    font-family:Manrope,system-ui,sans-serif; line-height:1.5; overflow-x:hidden;
+  }
+  body.noscroll{overflow:hidden}
+  h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.1}
+  em.serif{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;color:var(--rose)}
+  .grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .leo{
+    background-color:#2a1a10;
+    background-image:
+      radial-gradient(circle at 20% 30%, #0d0a0b 0 7px, transparent 8px),
+      radial-gradient(circle at 70% 60%, #0d0a0b 0 6px, transparent 7px),
+      radial-gradient(circle at 45% 85%, #0d0a0b 0 5px, transparent 6px),
+      radial-gradient(circle at 85% 15%, #0d0a0b 0 5px, transparent 6px),
+      radial-gradient(circle at 20% 30%, #b07a3c 0 11px, transparent 12px),
+      radial-gradient(circle at 70% 60%, #b07a3c 0 10px, transparent 11px),
+      radial-gradient(circle at 45% 85%, #b07a3c 0 9px, transparent 10px),
+      radial-gradient(circle at 85% 15%, #b07a3c 0 9px, transparent 10px);
+    background-size:70px 70px;
+  }
+
+  /* ---------- intro ---------- */
+  #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:24px;
+    background:radial-gradient(ellipse at 50% 30%, var(--bordo), var(--ink) 70%);transition:opacity .8s, visibility .8s}
+  #intro.gone{opacity:0;visibility:hidden}
+  #intro .for{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--grey)}
+  #intro h1{font-size:clamp(28px,7vw,64px);margin:18px 0 8px}
+  #intro p{color:var(--grey);margin-bottom:34px}
+  .btn{font:800 16px Unbounded,sans-serif;border:0;border-radius:999px;padding:18px 34px;cursor:pointer;
+    background:var(--cream);color:var(--ink);transition:transform .2s, box-shadow .2s}
+  .btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 40px rgba(231,162,179,.35)}
+  .btn.wine{background:var(--wine);color:var(--cream)}
+  .btn.ghost{background:transparent;color:var(--cream);border:2px solid var(--grey)}
+
+  /* ---------- music ---------- */
+  #music{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;
+    background:rgba(20,14,16,.85);backdrop-filter:blur(10px);border:1px solid #3a2a30;border-radius:999px;
+    padding:8px 16px 8px 8px;cursor:pointer;font-size:13px;color:var(--cream);user-select:none}
+  #music .disc{width:38px;height:38px;border-radius:50%;
+    background:radial-gradient(circle,var(--wine) 0 5px,#111 6px 9px,#222 10px 12px,#111 13px 15px,#1c1c1c 16px)}
+  #music.playing .disc{animation:spin 3s linear infinite}
+  #music small{display:block;color:var(--grey);font-size:11px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:80px 6vw 40px;position:relative;
+    background:radial-gradient(ellipse at 80% 20%, rgba(140,29,54,.45), transparent 60%),radial-gradient(ellipse at 10% 90%, rgba(74,13,26,.6), transparent 60%)}
+  .hero .tag{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--grey);margin-bottom:20px}
+  .hero h1{font-size:clamp(40px,10vw,130px);letter-spacing:-.02em}
+  .hero h1 span{display:block}
+  .hero h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--cream)}
+  .hero .sub{max-width:560px;margin-top:28px;font-size:clamp(16px,2.2vw,20px);color:#d9cfd2}
+  .scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--grey);letter-spacing:.2em;animation:bob 2s infinite}
+  @keyframes bob{50%{transform:translate(-50%,8px)}}
+
+  .marquee{overflow:hidden;border-block:1px solid #3a2a30;background:var(--bordo);padding:14px 0;white-space:nowrap}
+  .marquee .track{display:inline-block;animation:mq 40s linear infinite;font:600 18px Unbounded,sans-serif}
+  .marquee .track span{margin:0 22px}
+  .marquee .track span:nth-child(even){color:var(--rose)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  main{max-width:1180px;margin:0 auto;padding:0 5vw;overflow-x:clip}
+  .sec h2,.sec .note{overflow-wrap:break-word}
+  .sec{padding:12vh 0 4vh}
+  .sec .num{font:600 13px Unbounded,sans-serif;color:var(--wine);letter-spacing:.2em}
+  .sec h2{font-size:clamp(24px,4.4vw,50px);margin:12px 0 10px;max-width:950px}
+  .sec .note{color:#cdbfc4;font-size:clamp(15px,2vw,19px);max-width:760px}
+  .sec .note b{color:var(--rose)}
+  .chip{display:inline-block;font:600 11px Unbounded,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+    padding:7px 12px;border-radius:999px;border:1px solid var(--wine);color:var(--rose);margin-bottom:8px}
+
+  .photos{display:grid;gap:12px;margin-top:28px}
+  .photos.n1{grid-template-columns:minmax(0,1fr);max-width:620px}
+  .photos.n1.center{margin-inline:auto}
+  .photos.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photos.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .photos.many{display:block;columns:4 220px;column-gap:12px}
+  .photos.many figure{margin-bottom:12px;break-inside:avoid}
+  .photos figure{position:relative;overflow:hidden;border-radius:18px;background:var(--ink2);cursor:zoom-in}
+  .photos img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .6s}
+  .photos:not(.many) img{max-height:78vh}
+  .photos.n2 img,.photos.n3 img{aspect-ratio:3/4}
+  .photos figure:hover img{transform:scale(1.04)}
+  .side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+  .side.flip .txt{order:2}
+  .side .photos{margin-top:0}
+  @media (max-width:760px){
+    .side{grid-template-columns:minmax(0,1fr);gap:20px}
+    .side.flip .txt{order:0}
+    .photos.n3{grid-template-columns:repeat(2,1fr)}
+    .photos.n3 figure:last-child{grid-column:span 2}
+    .photos.n3 figure:last-child img{aspect-ratio:4/3}
+    .photos.many{columns:2}
+  }
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s, transform .9s}
+  .reveal.in{opacity:1;transform:none}
+
+  /* facts */
+  .fact{margin:8vh auto 0;max-width:760px;border-radius:22px;padding:2px;}
+  .fact .inner{background:var(--ink2);border-radius:20px;padding:22px 26px;display:flex;gap:18px;align-items:center}
+  .fact .ico{font-size:34px}
+  .fact .k{font:600 11px Unbounded,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .fact p{color:#e6dadd}
+
+  /* videos */
+  .vidwrap{margin-top:28px;display:flex;justify-content:center}
+  .vidwrap video{min-width:0;width:auto;max-width:100%;max-height:82vh;border-radius:22px;background:#000;box-shadow:0 30px 80px rgba(140,29,54,.35)}
+  .star{display:inline-block;animation:twinkle 1.6s infinite}
+  @keyframes twinkle{50%{transform:scale(1.25) rotate(12deg)}}
+  .tabs{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .tabs button{font:600 14px Unbounded,sans-serif;padding:12px 20px;border-radius:999px;border:1px solid #4a3a40;background:transparent;color:var(--cream);cursor:pointer}
+  .tabs button.on{background:var(--cream);color:var(--ink)}
+
+  /* gates */
+  .gate{margin-top:12vh;padding:clamp(24px,5vw,56px);border-radius:28px;
+    background:linear-gradient(160deg,#241419,#120d0f);border:1px solid #3a2a30;position:relative;overflow:hidden}
+  .gate h2{font-size:clamp(22px,4vw,42px);margin-bottom:10px}
+  .gate .hint{color:var(--grey);font-size:14px;margin-top:14px}
+  .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .opts button{font:600 15px Manrope,sans-serif;padding:12px 18px;border-radius:999px;border:1px solid #5a4048;
+    background:transparent;color:var(--cream);cursor:pointer;transition:.2s}
+  .opts button.on{background:var(--wine);border-color:var(--wine);transform:scale(1.05)}
+  .opts button.on::before{content:"🖤 "}
+  .gate .status{margin-top:18px;font-weight:800;color:var(--rose);min-height:1.5em}
+  .lockline{margin:40px auto 0;text-align:center;color:var(--grey);font-size:13px;letter-spacing:.15em}
+  .lockline::before{content:"🔒 "}
+  .chunk.locked{display:none}
+
+  .yn{position:relative;height:200px;margin-top:26px}
+  .yn .btn{position:absolute;top:60px}
+  #yes{left:calc(50% - 150px)}
+  #no{left:calc(50% + 30px);transition:left .25s, top .25s}
+
+  textarea{width:100%;min-height:150px;margin-top:22px;border-radius:18px;border:1px solid #4a3a40;background:#0f0b0c;
+    color:var(--cream);font:16px Manrope,sans-serif;padding:16px;resize:vertical}
+  textarea:focus{outline:2px solid var(--wine)}
+  .counter{color:var(--grey);font-size:13px;margin:10px 0 18px}
+  ol.hundred{columns:2 280px;column-gap:40px;margin-top:28px;padding-left:2.4em}
+  ol.hundred li{margin-bottom:8px;break-inside:avoid;opacity:0;transform:translateX(-10px);transition:.4s}
+  ol.hundred li.in{opacity:1;transform:none}
+  ol.hundred li::marker{color:var(--wine);font-weight:800}
+  ol.hundred li.hers{color:var(--rose);font-weight:800}
+
+  /* final */
+  .final{min-height:90svh;display:grid;place-items:center;text-align:center;padding:14vh 0}
+  .final h2{font-size:clamp(28px,5.5vw,64px);max-width:980px;margin:0 auto}
+  .final p{font-size:clamp(17px,2.4vw,23px);color:#e1d5d8;max-width:760px;margin:28px auto 0}
+  .final .big{font:800 clamp(44px,11vw,140px) Unbounded,sans-serif;color:var(--rose);margin-top:30px}
+  .final .sig{margin-top:24px;color:var(--grey)}
+  footer{text-align:center;padding:30px 0 100px;color:#5c5256;font-size:12px}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;z-index:90;background:rgba(5,3,4,.95);display:none;place-items:center;cursor:zoom-out}
+  #lb.on{display:grid}
+  #lb img{max-width:94vw;max-height:90vh;border-radius:12px}
+  #lb .nav{position:absolute;top:50%;transform:translateY(-50%);font-size:40px;color:var(--cream);background:none;border:0;cursor:pointer;padding:20px}
+  #lb .prev{left:4px} #lb .next{right:4px}
+
+  .fall{position:fixed;top:-40px;z-index:95;pointer-events:none;animation:fall linear forwards;font-size:26px}
+  @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body class="noscroll">
+<div class="grain"></div>
+
+<div id="intro">
+  <div>
+    <div class="for">лично для</div>
+    <h1>Анастасии Викториевны<br>Минченко</h1>
+    <p>Включи звук 🔊 и приготовься узнать правду о себе</p>
+    <button class="btn wine" id="start">Открыть 🖤</button>
+  </div>
+</div>
+
+<div id="music" title="Пауза / играть">
+  <div class="disc"></div>
+  <div>Dynasty<small>нажми, чтобы пауза</small></div>
+</div>
+<audio id="song" src="music/dynasty.mp3" loop preload="auto"></audio>
+
+<header class="hero">
+  <div class="tag">официальное заявление</div>
+  <h1><span>Ты —</span><span class="outline">самая</span><span>ахуенная</span></h1>
+  <p class="sub">Это не обсуждается. Ты пиздато выглядишь, красишься лучше всех, а фигура и внешность у тебя такие, что остальным можно расходиться. Ниже — доказательства. Много доказательств.</p>
+  <div class="scrollhint">ЛИСТАЙ ↓</div>
+</header>
+
+<div class="marquee"><div class="track" id="mq"></div></div>
+
+<main id="main"></main>
+
+<div id="lb"><button class="nav prev">‹</button><img alt=""><button class="nav next">›</button></div>
+
+<script>
+/* =============================================================
+   ВСЕ ТЕКСТЫ ЗДЕСЬ — можно спокойно править.
+   p: [номера фото], title: заголовок, note: текст под ним,
+   chip: маленькая плашка сверху, layout: 'side' | 'flip' | обычный
+   ============================================================= */
+
+const MARQUEE = ["ты пиздато выглядишь","лучше всех красишься","самая пиздатая фигура","волосы — отдельный вид искусства",
+  "звезда монтажа","королева танцпола","стиль 10/10","айфоны в шоке","камеры в ахуе","я тебя обожаю 🤍"];
+
+const SECTIONS = [
+  {type:'video', src:'8ef8535666134b9bace514b66c9a6da6.mp4', chip:'звезда монтажа',
+    title:'Начнём с того, что ты <em class="serif">звезда</em> <span class="star">⭐</span>',
+    note:'Ты настолько круто монтируешь видосы, что это уже не хобби, а талант. Смотри и гордись собой.'},
+
+  {type:'videos', chip:'танцы',
+    title:'Я и так знала, что ты пиздато танцуешь…',
+    note:'…но когда мы танцуем <b>вместе</b> — я прям в полном восторге. Выбирай, какой смотреть:',
+    videos:[{label:'Видос 1',src:'IMG_2992.mp4'},{label:'Видос 2',src:'IMG_3760.mp4'}]},
+
+  {p:[1], layout:'side', chip:'квест',
+    title:'Какого хуя ты ходишь в лосинах со своей ахуенной фигурой?!',
+    note:'Как тут вообще можно удержаться? Я спрашиваю серьёзно.'},
+
+  {p:[2], layout:'flip', chip:'лагерь',
+    title:'Господи, какой у тебя спектр эмоций на лице',
+    note:'Все фотографии и камеры в ахуе с этого. А я так вообще.'},
+
+  {type:'fact', ico:'🐆', k:'я всё про тебя знаю', text:'Любимое животное — леопард и тигр. Неудивительно: ты такая же грациозная и опасная.'},
+
+  {p:[3,4,5,6,7,8,9,10], chip:'образы',
+    title:'Я не понимаю, когда ты меня научишь так пиздато одеваться?',
+    note:'Любой образ — и ты ахуенно выглядишь. <b>Так нечестно.</b> Я буду подавать жалобу Боре.'},
+
+  {p:[11,12], chip:'вожатая',
+    title:'В любой сфере — ахуенная',
+    note:'Хоть вожатая, хоть кто угодно. Всё, за что ты берёшься, выглядит как надо.'},
+
+  {p:[13], layout:'side', chip:'твоя идея',
+    title:'Гениальный человек с гениальными идеями',
+    note:'И с очень крутыми стилями. Кто вообще так придумывает? Ты.'},
+
+  {p:[14,15,16], chip:'реквизит',
+    title:'Любой реквизит тебе к лицу',
+    note:'Цветок, сосиска на палке, маска Бэтмена — да что угодно. Ну что за восторг?!'},
+
+  {p:[17], layout:'flip', chip:'без комментариев',
+    title:'Просто. Пиздатая. Фотография.', note:'Тут нечего добавить.'},
+
+  {p:[18], layout:'side', chip:'даже техника',
+    title:'Капец по тебе фанатеют даже устройства',
+    note:'Ты стоишь на аватарке на <b>АЙФОНЕ</b>. А это, ебать, сильно.'},
+
+  {type:'quiz'},
+
+  {p:[19], layout:'flip', chip:'люди',
+    title:'Сколько людей кайфуют от тебя — и вот, погнали',
+    note:'Спойлер: очень много. Дальше будут ещё.'},
+
+  {p:[20], layout:'side', chip:'стиль',
+    title:'Очень красиво. Очень стильно.', note:'Сидеть на набережной так, будто это обложка журнала, — это уметь надо.'},
+
+  {p:[21], layout:'flip', chip:'+ к людям', title:'И ещё человек, который кайфует от тебя', note:'Список пополняется.'},
+
+  {type:'fact', ico:'🍒', k:'факт', text:'Сок — вишня-мята, кофе — латте с карамельным сиропом. Даже вкусы у тебя стильные.'},
+
+  {p:[22], layout:'side', chip:'фигура',
+    title:'Бля, раздевайся почаще', note:'С твоей-то фигурой. Это просто преступление — прятать такое.'},
+
+  {p:[23,24], chip:'+ к образам', title:'Научи меня одеваться!!!', note:'Я всё ещё жду. Жалоба Боре в силе.'},
+
+  {p:[25,26], chip:'квест',
+    title:'Я не буду с тобой ходить', note:'Ты же всех мальчиков заберёшь. Вообще всех.'},
+
+  {p:[27], layout:'flip', chip:'квест',
+    title:'Ну экскьюз ми…', note:'Я не смогла скинуть лайф-фото, но ты знаешь, что там, блять, было…'},
+
+  {p:[28,29], chip:'стиль',
+    title:'Любой стиль тебе подходит', note:'Абсолютно любой. Даже спасательный жилет.'},
+
+  {p:[30], layout:'side', chip:'ИИ тоже в курсе',
+    title:'Даже ИИшка видит тебя как ахуеть какую красивую леди', note:'Нейросети не врут.'},
+
+  {type:'yesno'},
+
+  {p:[31], layout:'flip', chip:'квест', title:'Снова квест — снова ты лучше всех', note:'Кто ещё может так выглядеть в подвале с маньяком?'},
+
+  {p:[32], layout:'side', chip:'макияж',
+    title:'Ебааааааать', note:'Когда ты меня накрасишь? Я хочу себе такой же <b>шедевр на лице</b>, который у тебя каждый день.'},
+
+  {p:[33], layout:'flip', chip:'квест', title:'И опять квест', note:'С медведем, но медведь тут явно не главный.'},
+
+  {p:[34,35,36], chip:'дополнения',
+    title:'Немножко дополнений', note:'<b>Реквизит</b> — к лицу (да, даже такой). <b>Фигура</b> — всё ещё вне закона. <b>Эмоции</b> — всё ещё кино.'},
+
+  {type:'fact', ico:'🌸', k:'факт', text:'Любимые цветы — пионы. Такие же пышные и красивые, как ты.'},
+
+  {p:[37,38,39,40,41,42], chip:'волосы',
+    title:'Ахуеть, да у кого ещё есть такие пиздатые волосы?', note:'И причёски. Это вообще отдельный разговор — у тебя каждая укладка как из рекламы.'},
+
+  {p:[43], layout:'side', chip:'+ к людям', title:'Люди тянутся к тебе', note:'Даже ночью, даже у костра.'},
+
+  {p:[44,45], chip:'монтаж',
+    title:'Как же ты ахуенно выкладываешь и монтируешь',
+    note:'(А ещё я ахуела, что ты не выкладываешь <b>мои</b>. Всё, я теперь буду загоняться.)'},
+
+  {p:[47,48,49,50], chip:'вперемешку',
+    title:'Эмоции, квест в лосинах, снова эмоции и снова люди',
+    note:'Сначала лицо, которое невозможно повторить. Потом опять лосины на квесте (я всё ещё не удерживаюсь). Потом снова эмоции. И снова люди, которые от тебя кайфуют.'},
+
+  {p:[52,53], chip:'фото',
+    title:'Как же ты пиздато фотографируешь и снимаешь', note:'Даже бейджики у тебя в кадре выглядят как арт.'},
+
+  {type:'fact', ico:'🦉', k:'факт', text:'Ты сова. Поэтому следующий раздел про то, что ты красивая в любое время суток.'},
+
+  {p:[54], layout:'flip', chip:'день и ночь', title:'В любое время дня и ночи ты пиздато выглядишь', note:'Хоть в 4 утра в туалете, хоть где.'},
+
+  {p:[55], layout:'side', chip:'+ к эмоциям', title:'Эмоции — 100 из 10', note:'И все вокруг тоже заряжаются.'},
+
+  {p:[56,57,58], chip:'день и ночь', title:'И ещё раз: в любое время', note:'Даже в автобусе. Даже спящая. Даже уставшая — всё равно пиздатая.'},
+
+  {type:'hundred'},
+
+  {p:[59], layout:'flip', chip:'последнее', title:'А это я', note:'Кайфую от тебя. Всегда.'},
+
+  {type:'final'},
+];
+
+const QUIZ_OPTS = ["Глаза","Улыбка","Волосы","Фигура","Стиль","Макияж","Руки","Смех","Голос","Характер","Как я танцую","Как я монтирую"];
+
+const HUNDRED = ["ты ахуенно готовишь","мешаешь коктейли как профи","танцуешь так, что все замолкают","красиво одеваешься","красишься лучше всех",
+"подбираешь одежду под любое настроение","вкусно пахнешь","следишь за собой","следишь за волосами","следишь за руками",
+"монтируешь видео как звезда","фотографируешь так, что хочется в рамку","умеешь снимать","у тебя самые пиздатые волосы","придумываешь гениальные идеи",
+"у тебя фигура, которая должна быть вне закона","у тебя улыбка, от которой теплеет","у тебя заразный смех","у тебя целое кино эмоций на лице","тебе идёт любой реквизит",
+"тебе идёт любой стиль","в лосинах ты незаконно хороша","ты ахуенная вожатая","дети тебя обожают","ты умеешь поддержать",
+"с тобой не скучно ни секунды","с тобой можно говорить обо всём","у тебя пиздатый вкус в музыке","ты шаришь в покере","гоняешь в NFS и ГТА",
+"разбираешься в хоккее и Ф1","ты смелая","ты честная","ты настоящая","ты умеешь веселиться",
+"ты умеешь быть нежной","ты умеешь быть дерзкой","ты сова, и ночью ты тоже красивая","ты выглядишь пиздато в любое время","тебя любят камеры",
+"тебя любят люди","тебя любят даже айфоны","и даже ИИшка","на квестах ты огонь","ты легко находишь общий язык",
+"у тебя добрые глаза","ты заботливая","ты хочешь исцелять людей, и это о многом говорит","у тебя большое сердце","у тебя будет большая крепкая семья",
+"ты целеустремлённая","ты знаешь, чего хочешь","ты красиво выкладываешь","ты идеально подбираешь музыку к видосам","у тебя лучшие фильтры",
+"ты носишь чёрный как никто","и бордовый тоже","и серый","ты грациозная, как леопард","ты нежная и пышная, как пион",
+"ты стильная даже в спасжилете","даже в маске Бэтмена","ты креативная","ты артистичная","вог и хоп в твоём исполнении — это 🔥",
+"у тебя классное чувство юмора","ты можешь рассмешить кого угодно","ты не сдаёшься","ты веришь, что всё, что ни делается, — к лучшему","и заражаешь этим других",
+"ты ценишь близких","ты самая верная подруга","с тобой хочется путешествовать","у тебя гениальный вкус в соках (вишня-мята!)","ты знаешь толк в десертах",
+"латте с карамелью — это вкус","у тебя классная походка","ты фотогеничная","ты умеешь позировать","ты делаешь Новый год волшебнее",
+"твои образы можно продавать","ты вдохновляешь","ты сильная","ты умная","ты интересная",
+"ты загадочная, как хороший детектив","у тебя приятный голос","ты обнимаешься лучше всех 🫂","у тебя красивые руки","у тебя красивые глаза",
+"ты умеешь слушать","ты умеешь удивлять","ты Близнецы — в тебе сразу несколько ахуенных людей","рядом с тобой хочется быть","ты делаешь мир красивее",
+"ты лучше всех в любом состоянии","ты стоишь на аватарке у айфона","ты заслуживаешь много денег и путешествий","ты обязательно будешь счастливой","ты — это ты, и это лучшее, что есть"];
+
+/* ============================================================= */
+
+const photo = n => `photo_${n}_2026-12-21_18-48-${n<=17?'33':'34'}.jpg`;
+const main = document.getElementById('main');
+const allPhotos = [];
+let chunk = newChunk(false);
+let secNo = 0;
+
+function newChunk(locked){
+  const c = document.createElement('div');
+  c.className = 'chunk' + (locked ? ' locked' : '');
+  main.appendChild(c);
+  return c;
+}
+function lockLine(text){
+  const d = document.createElement('div'); d.className='lockline'; d.textContent=text; chunk.appendChild(d); return d;
+}
+function unlock(nextChunk, line, scrollTo){
+  nextChunk.classList.remove('locked');
+  line.remove();
+  observe(nextChunk);
+  if (scrollTo) setTimeout(()=>nextChunk.scrollIntoView({behavior:'smooth'}), 600);
+}
+function el(html){ const t=document.createElement('template'); t.innerHTML=html.trim(); return t.content.firstChild; }
+function head(s){
+  return `<div class="txt"><div class="num">${String(++secNo).padStart(2,'0')}</div>${s.chip?`<div class="chip">${s.chip}</div>`:''}<h2>${s.title}</h2>${s.note?`<p class="note">${s.note}</p>`:''}</div>`;
+}
+function figs(list){
+  return list.map(n=>{ allPhotos.push(n); return `<figure data-i="${allPhotos.length-1}"><img loading="lazy" src="${photo(n)}" alt=""></figure>`; }).join('');
+}
+
+const builders = {
+  photos(s){
+    const cls = s.p.length===1?'n1':s.p.length===2?'n2':s.p.length===3?'n3':'many';
+    if (s.layout && s.p.length===1)
+      return el(`<section class="sec reveal"><div class="side ${s.layout==='flip'?'flip':''}">${head(s)}<div class="photos n1">${figs(s.p)}</div></div></section>`);
+    return el(`<section class="sec reveal">${head(s)}<div class="photos ${cls}">${figs(s.p)}</div></section>`);
+  },
+  video(s){
+    return el(`<section class="sec reveal">${head(s)}<div class="vidwrap"><video src="${s.src}" controls playsinline preload="metadata"></video></div></section>`);
+  },
+  videos(s){
+    const sec = el(`<section class="sec reveal">${head(s)}
+      <div class="tabs">${s.videos.map((v,i)=>`<button class="${i?'':'on'}" data-i="${i}">${v.label}</button>`).join('')}</div>
+      <div class="vidwrap"><video src="${s.videos[0].src}" controls playsinline preload="metadata"></video></div></section>`);
+    const vid = sec.querySelector('video');
+    sec.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+      sec.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+      vid.src = s.videos[b.dataset.i].src; vid.play();
+    });
+    return sec;
+  },
+  fact(s){
+    return el(`<div class="fact leo reveal"><div class="inner"><div class="ico">${s.ico}</div><div><div class="k">${s.k}</div><p>${s.text}</p></div></div></div>`);
+  },
+  quiz(){
+    const g = el(`<section class="gate reveal"><div class="chip">стоп. вопрос</div>
+      <h2>Что тебе в себе нравится?</h2>
+      <p class="note">Отмечай. Дальше не пролистнёшь, пока не выберешь правильно 😌</p>
+      <div class="opts">${QUIZ_OPTS.map(o=>`<button>${o}</button>`).join('')}</div>
+      <div class="status"></div></section>`);
+    const status = g.querySelector('.status'), btns=[...g.querySelectorAll('.opts button')];
+    const phrases = ["И всё? А остальное тебе что, не нравится?!","Ещё. Я жду.","Неплохо, но мало.","Почти! Не стесняйся.","Ну давай, ещё чуть-чуть…"];
+    btns.forEach(b=>b.onclick=()=>{
+      if (g.dataset.done) return;
+      b.classList.toggle('on');
+      const k = btns.filter(x=>x.classList.contains('on')).length;
+      if (k===btns.length){
+        g.dataset.done=1;
+        status.textContent='ВОТ. Правильный ответ — ВСЁ 🖤 Можно листать дальше.';
+        hearts(); g._unlock();
+      } else status.textContent = k ? `Выбрано ${k} из ${btns.length}. ${phrases[k%phrases.length]}` : '';
+    });
+    return g;
+  },
+  yesno(){
+    const g = el(`<section class="gate reveal" style="text-align:center"><div class="chip">важный вопрос</div>
+      <h2>Ты ахуенная?</h2>
+      <div class="yn"><button class="btn wine" id="yes">Да 🖤</button><button class="btn ghost" id="no">Нет</button></div>
+      <div class="status"></div></section>`);
+    const no=g.querySelector('#no'), yes=g.querySelector('#yes'), box=g.querySelector('.yn'), st=g.querySelector('.status');
+    const jokes=["Неа 😏","Даже не пытайся","Кнопка не работает для лжи","Ошибка: такого ответа не существует","Ты серьёзно?","Ха-ха, нет"];
+    let tries=0;
+    const run = e=>{
+      e.preventDefault();
+      const w=box.clientWidth-no.offsetWidth, h=box.clientHeight-no.offsetHeight;
+      no.style.left=Math.random()*w+'px'; no.style.top=Math.random()*h+'px';
+      st.textContent=jokes[tries++%jokes.length];
+    };
+    no.addEventListener('pointerenter',run); no.addEventListener('touchstart',run,{passive:false}); no.addEventListener('click',run);
+    yes.onclick=()=>{
+      if (g.dataset.done) return;
+      g.dataset.done=1; st.textContent='Я так и знала 🖤🫶🏻'; no.style.display='none'; hearts(); g._unlock();
+    };
+    return g;
+  },
+  hundred(){
+    const g = el(`<section class="gate reveal"><div class="chip">домашнее задание</div>
+      <h2>Перечисли 100 ахуенных качеств про себя</h2>
+      <p class="note">Каждое с новой строки. Давай, я подожду.</p>
+      <textarea placeholder="1. я ахуенная&#10;2. ..."></textarea>
+      <div class="counter">0 / 100</div>
+      <button class="btn wine">Готово</button>
+      <div class="res"></div></section>`);
+    const ta=g.querySelector('textarea'), cnt=g.querySelector('.counter'), res=g.querySelector('.res'), btn=g.querySelector('.btn');
+    const lines=()=>ta.value.split('\n').map(x=>x.replace(/^\s*\d+[.)]\s*/,'').trim()).filter(Boolean);
+    ta.oninput=()=>cnt.textContent=`${lines().length} / 100`;
+    btn.onclick=()=>{
+      if (g.dataset.done) return;
+      g.dataset.done=1;
+      const hers=lines(), n=hers.length;
+      const intro = n===0 ? 'Ничего? Серьёзно? Ладно, я так и знала, что ты постесняешься. Держи 100:'
+        : n<100 ? `Всего ${n}? Я так и знала, что ты себя недооцениваешь. Держи 100:`
+        : 'Вау, ты справилась! Но мой список всё равно круче:';
+      const list = hers.map(t=>({t,h:1})).concat(HUNDRED.map(t=>({t}))).slice(0,Math.max(100,n));
+      res.innerHTML = `<h2 style="margin-top:34px;font-size:clamp(20px,3vw,32px)">${intro}</h2><ol class="hundred">${list.map(x=>`<li class="${x.h?'hers':''}">${x.t}</li>`).join('')}</ol>`;
+      ta.disabled=true; btn.style.display='none';
+      res.querySelectorAll('li').forEach((li,i)=>setTimeout(()=>li.classList.add('in'),i*45));
+      g._unlock(true);
+    };
+    return g;
+  },
+  final(){
+    return el(`<section class="final reveal"><div>
+      <h2>В любом состоянии ты выглядишь <em class="serif">лучше всех</em></h2>
+      <p>А я тебя видела почти в любом состоянии. И все они были пиздатые.</p>
+      <p>Всё, что ни делается, — всё к лучшему. А лучшее, что случилось, — это ты.</p>
+      <div class="big">Я тебя обожаю</div>
+      <div style="font-size:40px;margin-top:12px">🤍🫂🫶🏻</div>
+      <div class="sig">— твоя Дарья</div>
+    </div></section>`);
+  }
+};
+
+const GATE_TEXT = {quiz:'дальше закрыто, пока не ответишь', yesno:'дальше закрыто, пока не ответишь честно', hundred:'дальше — только после домашки'};
+
+for (const s of SECTIONS){
+  const node = builders[s.type || 'photos'](s);
+  chunk.appendChild(node);
+  if (GATE_TEXT[s.type]){
+    const line = lockLine(GATE_TEXT[s.type]);
+    const next = newChunk(true);
+    node._unlock = (late)=>setTimeout(()=>unlock(next,line,true), late?2500:900);
+    chunk = next;
+  }
+}
+
+/* marquee */
+document.getElementById('mq').innerHTML = [...MARQUEE,...MARQUEE].map(t=>`<span>${t} ✦</span>`).join('');
+
+/* reveal on scroll */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.12});
+function observe(root){ root.querySelectorAll('.reveal').forEach(x=>io.observe(x)); }
+observe(document);
+
+/* music */
+const song=document.getElementById('song'), mus=document.getElementById('music');
+let wantMusic=false;
+function setPlaying(){ mus.classList.toggle('playing',!song.paused); }
+song.addEventListener('play',setPlaying); song.addEventListener('pause',setPlaying);
+song.volume=.7;
+mus.onclick=()=>{ if(song.paused){wantMusic=true;song.play();} else {wantMusic=false;song.pause();} };
+document.getElementById('start').onclick=()=>{
+  wantMusic=true; song.play().catch(()=>{});
+  document.getElementById('intro').classList.add('gone');
+  document.body.classList.remove('noscroll');
+};
+/* when a video plays — music pauses, then comes back */
+document.addEventListener('play',e=>{
+  if (e.target.tagName!=='VIDEO') return;
+  document.querySelectorAll('video').forEach(v=>{ if(v!==e.target) v.pause(); });
+  song.pause();
+},true);
+['pause','ended'].forEach(ev=>document.addEventListener(ev,e=>{
+  if (e.target.tagName==='VIDEO' && wantMusic && ![...document.querySelectorAll('video')].some(v=>!v.paused)) song.play().catch(()=>{});
+},true));
+
+/* lightbox */
+const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'); let cur=0;
+function show(i){ cur=(i+allPhotos.length)%allPhotos.length; lbImg.src=photo(allPhotos[cur]); }
+main.addEventListener('click',e=>{ const f=e.target.closest('.photos figure'); if(!f) return; show(+f.dataset.i); lb.classList.add('on'); });
+lb.onclick=e=>{ if(e.target.classList.contains('prev')) show(cur-1); else if(e.target.classList.contains('next')) show(cur+1); else lb.classList.remove('on'); };
+document.addEventListener('keydown',e=>{ if(!lb.classList.contains('on')) return;
+  if(e.key==='ArrowLeft') show(cur-1); else if(e.key==='ArrowRight') show(cur+1); else if(e.key==='Escape') lb.classList.remove('on'); });
+let tx=0; lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{ const d=e.changedTouches[0].clientX-tx; if(Math.abs(d)>50){ show(cur+(d<0?1:-1)); } },{passive:true});
+
+/* hearts */
+function hearts(){
+  const set=['🖤','🤍','🫶🏻','💋','🐆','🌸'];
+  for(let i=0;i<40;i++){
+    const s=document.createElement('div'); s.className='fall'; s.textContent=set[i%set.length];
+    s.style.left=Math.random()*100+'vw'; s.style.animationDuration=(2.5+Math.random()*2.5)+'s'; s.style.animationDelay=Math.random()*.8+'s';
+    document.body.appendChild(s); setTimeout(()=>s.remove(),6000);
+  }
+}
+</script>
+</body>
+</html>
